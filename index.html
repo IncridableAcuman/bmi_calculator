@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMI Kalkulyator</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.card { background: #fff; padding: 32px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.08); width: 360px; }
+h1 { text-align: center; margin-bottom: 24px; color: #222; }
+label { display: block; margin-bottom: 6px; font-weight: 500; }
+input { width: 100%; padding: 10px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+button { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+button:hover { background: #1d4ed8; }
+.result { margin-top: 20px; text-align: center; padding: 16px; border-radius: 8px; background: #f1f5f9; }
+.bmi { font-size: 32px; font-weight: 700; }
+.category { font-size: 18px; margin-top: 8px; }
+.error { color: #dc2626; margin-top: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>BMI Kalkulyator</h1>
+  <form id="bmiForm">
+    <label for="height">Bo'y (sm)</label>
+    <input type="number" id="height" placeholder="Masalan: 175" min="1" required>
+    <label for="weight">Vazn (kg)</label>
+    <input type="number" id="weight" placeholder="Masalan: 70" min="1" required>
+    <button type="submit">Hisoblash</button>
+  </form>
+  <div id="error" class="error"></div>
+  <div id="result" class="result" style="display:none">
+    <div class="bmi" id="bmiValue"></div>
+    <div class="category" id="bmiCategory"></div>
+  </div>
+</div>
+<script>
+const form = document.getElementById('bmiForm');
+const heightInput = document.getElementById('height');
+const weightInput = document.getElementById('weight');
+const errorEl = document.getElementById('error');
+const resultEl = document.getElementById('result');
+const bmiValueEl = document.getElementById('bmiValue');
+const bmiCategoryEl = document.getElementById('bmiCategory');
+
+function category(bmi) {
+  if (bmi < 18.5) return 'Ozg\'in';
+  if (bmi < 25) return 'Normal';
+  if (bmi < 30) return 'Ortiqcha vazn';
+  return 'Semizlik';
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  errorEl.textContent = '';
+  resultEl.style.display = 'none';
+  const h = parseFloat(heightInput.value);
+  const w = parseFloat(weightInput.value);
+  if (!h || !w || h <= 0 || w <= 0) {
+    errorEl.textContent = 'Iltimos, to\'g\'ri qiymatlar kiriting.';
+    return;
+  }
+  const bmi = w / Math.pow(h / 100, 2);
+  bmiValueEl.textContent = bmi.toFixed(1);
+  bmiCategoryEl.textContent = category(bmi);
+  resultEl.style.display = 'block';
+});
+</script>
+</body>
+</html>
